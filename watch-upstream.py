@@ -99,7 +99,7 @@ def main():
     )
     args = ap.parse_args()
 
-    problems, notes = [], []
+    problems, notes, extras = [], [], []
 
     upstream_text = fetch("locales/en.json", args.ref)
     if upstream_text is None:
@@ -124,7 +124,10 @@ def main():
             + (f" and {len(new_keys) - 8} more" if len(new_keys) > 8 else "")
         )
     if gone_keys:
-        notes.append(
+        # Ключи, которых у автора нет, — это наши формы (`_few`/`_many` там, где апстрим
+        # держит `_one`/`_other`). Условие постоянное, поэтому в ежедневную сводку оно
+        # не идёт: иначе сторож присылает карточку каждый день при полном паритете.
+        extras.append(
             f"our own keys outside upstream: {len(gone_keys)} — "
             + ", ".join(f"`{k}`" for k in gone_keys[:8])
         )
@@ -172,6 +175,10 @@ def main():
         lines.append("- translation matches upstream, Russian is registered everywhere it needs to be")
     if notes:
         lines += [f"- {item}" for item in notes]
+    if extras and (args.always or problems or notes):
+        # Справочная строка: постоянное «наши лишние формы» показываем только вместе
+        # с отчётом, который и так печатается.
+        lines += [f"- {item}" for item in extras]
     lines += ["", f"Package: locales/ru.json ({len(local)} positions). Source: {REPO}@{args.ref}."]
     print("\n".join(lines))
     return 0
