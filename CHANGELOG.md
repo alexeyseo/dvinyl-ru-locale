@@ -2,6 +2,22 @@
 
 Русская версия: [CHANGELOG.ru.md](CHANGELOG.ru.md)
 
+## 2.3.1 — 1 December 2026
+
+- The locale is brought up to `v4.0.1`: 2597 entries, no gaps against `en.json`.
+- `modal.other_currency_skipped` is translated: how many items have a price in another currency
+  only. 4.0.1 words it as «У {{count}} записей», which breaks on a single item, so the shipped
+  wording is a counting phrase that reads right at any number.
+- Two strings reworded by upstream are taken over: `admin.errors.missing_api_key` now names the
+  missing variables, `perso.instantAdd_desc` describes scan mode.
+- Four currency labels are removed (`settings.currency_eur`, `_usd`, `_gbp`, `_rub`): 4.0.1 lists
+  twelve currencies and names each one itself.
+- `apply-ru-locale.js`: the `alreadyIf` markers for `SUPPORTED_LANGUAGES` and the `User.language`
+  enum no longer expect the closing bracket. 4.0.1 puts `'pl'` after `'ru'`, and the script stopped
+  the build on that.
+- `Dockerfile` layers onto `ghcr.io/kyonew/dvinyl:4.0.1` by default; `Dockerfile.source` takes the
+  `release/4.0.1` branch by default.
+
 ## 2.3.0 — 16 November 2026
 
 - The locale is refreshed against `release/4.0.0` as it stands now: 2600 entries, parity with `en.json`.
