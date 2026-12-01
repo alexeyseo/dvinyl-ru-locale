@@ -1,13 +1,13 @@
-# Builds DVinyl from source with the Russian locale, for releases that ship no image yet — 4.0.0
-# lives on the `release/4.0.0` branch at the time of writing.
+# Builds DVinyl from source with the Russian locale, for a release that ships no image yet. The
+# default ref is the 4.0.1 branch.
 #
-#   docker build -f Dockerfile.source -t dvinyl:ru-4.0.0 .
+#   docker build -f Dockerfile.source -t dvinyl:ru-4.0.1 .
 #   docker build -f Dockerfile.source --build-arg DV_REF=main -t dvinyl:ru-main .
 #
-# Once 4.0.0 gets an official image, plain `Dockerfile` does the same job by layering the locale
-# on top of it.
+# For releases that do have an image (4.0.0 and later), plain `Dockerfile` does the same job by
+# layering the locale on top of it.
 ARG DV_REPO=https://github.com/Kyonew/DVinyl.git
-ARG DV_REF=release/4.0.0
+ARG DV_REF=release/4.0.1
 
 FROM node:24-alpine AS source
 ARG DV_REPO

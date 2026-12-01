@@ -1,6 +1,6 @@
 # Example: DVinyl with the Russian locale.
 #
-# DVinyl 4.0.0 keeps everything in one SQLite file under ./data, so there is no database service
+# DVinyl 4.0.1 keeps everything in one SQLite file under ./data, so there is no database service
 # any more. The only two secrets it insists on live in .env:
 #
 #   PASSJWT=$(openssl rand -hex 32)
@@ -11,7 +11,7 @@
 # Пример: DVinyl с русской локалью.
 services:
   app:
-    build: ./ru-locale-package
+    build: .
     image: dvinyl:ru
     container_name: dvinyl-app
     restart: unless-stopped

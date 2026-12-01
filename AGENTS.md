@@ -6,8 +6,8 @@
 ## 1. Work out how DVinyl runs for this person
 
 - A directory with `docker-compose.yml` and a service on `ghcr.io/kyonew/dvinyl` → **the image
-  route**. Note that 4.0.0 has no official image yet; if they run 4.0.0, they build from source
-  and the source route below applies.
+  route**. Official images exist from 4.0.0 on; a version built from a checkout with no published
+  image uses the source route below.
 - A source checkout (`app.ts`, `locales/`) → **the source route**.
 - Unclear → ask once, do not guess.
 

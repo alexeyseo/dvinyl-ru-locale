@@ -1,6 +1,6 @@
 # Русский язык для DVinyl
 
-Локаль интерфейса для [DVinyl](https://github.com/Kyonew/DVinyl), обновлённая под 4.0.0.
+Локаль интерфейса для [DVinyl](https://github.com/Kyonew/DVinyl), обновлённая под 4.0.1.
 
 **English version:** [README.md](README.md)
 
@@ -10,7 +10,7 @@
 
 ## Установка
 
-**Из исходников — так сейчас выходит 4.0.0**
+**Из исходников**
 
 ```bash
 git clone https://github.com/Kyonew/DVinyl.git
@@ -27,8 +27,9 @@ npm start
 docker build -f Dockerfile.source -t dvinyl:ru .
 ```
 
-`Dockerfile.source` клонирует ветку DVinyl из аргумента `DV_REF` (сейчас `release/4.0.0`) и
-накладывает патч: официального образа 4.0.0 пока нет.
+`Dockerfile.source` клонирует ветку DVinyl из аргумента `DV_REF` (сейчас `release/4.0.1`) и
+накладывает патч. Официальные образы есть начиная с 4.0.0, поэтому этот путь нужен только для
+релиза, у которого образа нет.
 
 **Поверх официального образа**
 
@@ -36,15 +37,15 @@ docker build -f Dockerfile.source -t dvinyl:ru .
 docker build -t dvinyl:ru .
 ```
 
-Этот файл кладёт локаль поверх `ghcr.io/kyonew/dvinyl:latest`, то есть подходит для уже
-выпущенных версий. Другая версия — `--build-arg UPSTREAM=ghcr.io/kyonew/dvinyl:<тег>`.
+Этот файл кладёт локаль поверх `ghcr.io/kyonew/dvinyl:4.0.1`. Другая версия —
+`--build-arg UPSTREAM=ghcr.io/kyonew/dvinyl:<тег>`.
 
 **Готовый образ**
 
 ```yaml
 services:
   app:
-    image: ghcr.io/alexeyseo/dvinyl-ru-locale:2.0.0
+    image: ghcr.io/alexeyseo/dvinyl-ru-locale:2.3.1
 ```
 
 Теги — на странице Packages репозитория; `latest` указывает на последний выпуск.
@@ -77,7 +78,7 @@ services:
 изменилась, сборка останавливается с названием правки.
 
 Десятилетия, деньги, заголовок треклиста и рубль патч не трогает: `decade_value` — ключ локали,
-деньги и треклист в 4.0.0 учитывают язык сами, рубля нет в `SUPPORTED_CURRENCIES`, потому что
+деньги и треклист в 4.0.1 учитывают язык сами, рубля нет в `SUPPORTED_CURRENCIES`, потому что
 Discogs не принимает `curr_abbr=RUB`, а источники карточных игр отдают только USD и EUR.
 
 ## Версии до 4.0.0
@@ -105,7 +106,7 @@ curl -sf -o /dev/null -w '%{http_code}\n' \
 - Строки, которых нет в переводе, показываются по-английски: i18next берёт `en.json` как запасной
   язык.
 
-Локаль снята с `en.json` ветки `release/4.0.0`: 2376 позиций, расхождений нет, у плюральных строк
+Локаль снята с `en.json` ветки `release/4.0.1`: 2597 позиций, расхождений нет, у плюральных строк
 русские формы там, где в английском их две.
 
 ## Проверки

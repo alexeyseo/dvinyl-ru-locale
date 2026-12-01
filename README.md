@@ -1,16 +1,16 @@
 # Russian for DVinyl
 
-The interface locale for [DVinyl](https://github.com/Kyonew/DVinyl), brought up to 4.0.0.
+The interface locale for [DVinyl](https://github.com/Kyonew/DVinyl), brought up to 4.0.1.
 
 **Русская версия:** [README.ru.md](README.ru.md)
 
-**Status, 7 November 2026.** Russian is merged upstream: pull requests #220 and #221 landed in
+**Status, 1 December 2026.** Russian is merged upstream: pull requests #220 and #221 landed in
 `release/4.0.0`, and `locales/ru.json` ships with the app. This repository carries the same locale
-plus the install path for versions up to 4.0.0.
+brought up to 4.0.1, plus the install path for versions before 4.0.0.
 
 ## Install
 
-**From source — the way 4.0.0 ships today**
+**From source**
 
 ```bash
 git clone https://github.com/Kyonew/DVinyl.git
@@ -28,7 +28,8 @@ docker build -f Dockerfile.source -t dvinyl:ru .
 ```
 
 `Dockerfile.source` clones the DVinyl branch named in its `DV_REF` argument (currently
-`release/4.0.0`) and patches it — there is no official 4.0.0 image yet.
+`release/4.0.1`) and patches it. Official images exist from 4.0.0 on, so this route is only needed
+for a release that ships none.
 
 **On top of an official image**
 
@@ -36,15 +37,15 @@ docker build -f Dockerfile.source -t dvinyl:ru .
 docker build -t dvinyl:ru .
 ```
 
-That file layers the locale onto `ghcr.io/kyonew/dvinyl:latest`, so it fits the releases that do
-have an image. Override with `--build-arg UPSTREAM=ghcr.io/kyonew/dvinyl:<tag>`.
+That file layers the locale onto `ghcr.io/kyonew/dvinyl:4.0.1`. Override with
+`--build-arg UPSTREAM=ghcr.io/kyonew/dvinyl:<tag>`.
 
 **A published image**
 
 ```yaml
 services:
   app:
-    image: ghcr.io/alexeyseo/dvinyl-ru-locale:2.0.0
+    image: ghcr.io/alexeyseo/dvinyl-ru-locale:2.3.1
 ```
 
 Tags live on the repository's Packages page; `latest` points at the newest release.
@@ -77,11 +78,11 @@ Seven registration points, nothing else.
 stops the build and names the edit.
 
 Decades, money, the tracklist header and the ruble are not patched: `decade_value` is a locale key,
-money and the tracklist read the interface language in 4.0.0, and the ruble is not in
+money and the tracklist read the interface language in 4.0.1, and the ruble is not in
 `SUPPORTED_CURRENCIES` because Discogs refuses `curr_abbr=RUB` and the card-game sources return USD
 or EUR only.
 
-## Versions up to 4.0.0
+## Versions before 4.0.0
 
 3.3.0 and below do not get Russian from upstream: the locale and its registration come from this
 package.
@@ -107,7 +108,7 @@ curl -sf -o /dev/null -w '%{http_code}\n' \
 - Strings the translation does not have fall back to English: i18next uses `en.json` as the
   fallback language.
 
-The locale is taken from `en.json` of `release/4.0.0`: 2376 positions, no gaps, and Russian plural
+The locale is taken from `en.json` of `release/4.0.1`: 2597 positions, no gaps, and Russian plural
 forms where English has two.
 
 ## Checks
