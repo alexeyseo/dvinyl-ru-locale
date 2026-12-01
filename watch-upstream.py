@@ -5,7 +5,7 @@ Checks: new English keys, keys upstream dropped, the seven places a language has
 and (with --report-wording) strings upstream words differently. Silent when nothing is wrong.
 
 Usage:
-  watch-upstream.py                  # compare with release/4.0.0
+  watch-upstream.py                  # compare with release/4.0.1
   watch-upstream.py --ref 4.1.0      # compare with a specific tag or branch
   watch-upstream.py --always         # print the report even when nothing is wrong
 """
@@ -18,7 +18,7 @@ from pathlib import Path
 REPO = "Kyonew/DVinyl"
 RAW = f"https://raw.githubusercontent.com/{REPO}/"
 LOCAL_RU = Path(__file__).resolve().parent / "locales" / "ru.json"
-DEFAULT_REF = "release/4.0.0"
+DEFAULT_REF = "release/4.0.1"
 PLURAL = ("_one", "_other", "_plural")
 
 # Russian has to stay registered in seven places. Two of them are templates that spell the

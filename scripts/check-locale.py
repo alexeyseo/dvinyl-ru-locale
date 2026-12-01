@@ -4,7 +4,7 @@
 Compares locales/ru.json with the upstream en.json (fetched from GitHub unless a local file is
 given). The same script runs in CI, so a translation edit cannot silently break a template.
 
-    python3 scripts/check-locale.py                    # check against release/4.0.0
+    python3 scripts/check-locale.py                    # check against release/4.0.1
     python3 scripts/check-locale.py --ref main         # against another branch or tag
     python3 scripts/check-locale.py --en ./en.json     # against a local file
     python3 scripts/check-locale.py --offline          # self-check of ru.json only
@@ -21,7 +21,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RU = ROOT / "locales" / "ru.json"
 RAW = "https://raw.githubusercontent.com/Kyonew/DVinyl/{ref}/locales/en.json"
-DEFAULT_REF = "release/4.0.0"
+DEFAULT_REF = "release/4.0.1"
 PLACEHOLDER = re.compile(r"\{\{[^}]+\}\}")
 # English carries two plural forms; Russian needs three, and `_other` is deliberately absent —
 # i18next falls back to `_many` for fractions, which is the correct Russian reading anyway.
