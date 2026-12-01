@@ -9,8 +9,11 @@
 //
 // Set DV_ROOT to point at anything other than /app.
 //
-// Written against DVinyl 4.0.0 (branch `release/4.0.0`), which already lists Russian: every edit
-// reports "already applied" there and the script only fills in a tree cut before the merge.
+// Written against DVinyl 4.0.1 (tag `v4.0.1`, branch `release/4.0.1`), which already lists
+// Russian: every edit reports "already applied" there and the script only fills in a tree cut
+// before the merge. The `alreadyIf` markers stop at `'ru'` on purpose: upstream appends new
+// languages after it (`'ru', 'pl'` in 4.0.1), and a marker that expects the closing bracket
+// stops matching the day another language lands.
 // Decades, money, the tracklist header and the ruble are not touched: upstream owns them.
 'use strict';
 
@@ -80,7 +83,7 @@ edit(
   "export const SUPPORTED_LANGUAGES = ['fr', 'en', 'de', 'es', 'it'] as const;",
   "export const SUPPORTED_LANGUAGES = ['fr', 'en', 'de', 'es', 'it', 'ru'] as const;",
   'constants.ts: SUPPORTED_LANGUAGES',
-  "SUPPORTED_LANGUAGES = ['fr', 'en', 'de', 'es', 'it', 'ru']"
+  "SUPPORTED_LANGUAGES = ['fr', 'en', 'de', 'es', 'it', 'ru'"
 );
 
 // 3. The names shown in the picker. Typed Record<SupportedLanguage, string>, so the project
@@ -109,7 +112,7 @@ edit(
   "        enum: ['fr', 'en', 'de', 'es', 'it'],",
   "        enum: ['fr', 'en', 'de', 'es', 'it', 'ru'],",
   'User.ts: language enum',
-  "enum: ['fr', 'en', 'de', 'es', 'it', 'ru']"
+  "enum: ['fr', 'en', 'de', 'es', 'it', 'ru'"
 );
 
 // 6. Settings → language dropdown, which keeps its own copy of the list.
